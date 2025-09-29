@@ -40,51 +40,53 @@
         }
 
         header p {
-            opacity: 0.9;
             font-size: 1.1em;
+            opacity: 0.9;
         }
 
         .main-content {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: 1fr 1fr;
             gap: 30px;
             padding: 30px;
         }
 
-        .form-section {
+        .section {
             background: #f8f9fa;
             padding: 25px;
             border-radius: 15px;
-            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        .form-section h2 {
+        .section h2 {
             color: #667eea;
             margin-bottom: 20px;
             font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             color: #333;
             font-weight: 600;
         }
 
-        input, textarea, select {
+        input, select, textarea {
             width: 100%;
             padding: 12px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #ddd;
             border-radius: 8px;
             font-size: 1em;
             transition: border-color 0.3s;
         }
 
-        input:focus, textarea:focus, select:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: #667eea;
         }
@@ -98,13 +100,12 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 14px 30px;
+            padding: 12px 30px;
             border-radius: 8px;
             font-size: 1em;
             cursor: pointer;
-            width: 100%;
-            font-weight: 600;
             transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
         }
 
         button:hover {
@@ -112,201 +113,174 @@
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
-        .tasks-section h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 1.5em;
+        button:active {
+            transform: translateY(0);
+        }
+
+        .task-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .task-priority {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .priority-high { background: #ff6b6b; color: white; }
+        .priority-medium { background: #ffd93d; color: #333; }
+        .priority-low { background: #6bcf7f; color: white; }
+
+        .task-details {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        .task-progress {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .task-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 6px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-complete {
+            background: #6bcf7f;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
         }
 
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 15px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: white;
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 10px;
             text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
 
-        .stat-card h3 {
+        .stat-number {
             font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-date {
+            color: #667eea;
+            font-weight: 600;
             margin-bottom: 5px;
         }
 
-        .stat-card p {
-            opacity: 0.9;
-            font-size: 0.9em;
-        }
-
-        .task-filters {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .filter-btn {
-            padding: 10px 20px;
-            background: #f8f9fa;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-
-        .filter-btn.active {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
-        }
-
-        .tasks-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .task-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.3s;
-        }
-
-        .task-card:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transform: translateY(-2px);
-        }
-
-        .task-card.completed {
-            opacity: 0.7;
-            background: #f8f9fa;
-        }
-
-        .task-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 10px;
-        }
-
-        .task-title {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #333;
-            flex: 1;
-        }
-
-        .task-card.completed .task-title {
-            text-decoration: line-through;
-        }
-
-        .priority-badge {
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-
-        .priority-high {
-            background: #fee;
-            color: #c33;
-        }
-
-        .priority-medium {
-            background: #ffeaa7;
-            color: #d63031;
-        }
-
-        .priority-low {
-            background: #dfe6e9;
-            color: #636e72;
-        }
-
-        .task-description {
-            color: #666;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .task-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .task-date {
-            color: #999;
-            font-size: 0.9em;
-        }
-
-        .task-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .action-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: all 0.2s;
-        }
-
-        .complete-btn {
-            background: #00b894;
-            color: white;
-        }
-
-        .complete-btn:hover {
-            background: #00a080;
-        }
-
-        .delete-btn {
-            background: #d63031;
-            color: white;
-        }
-
-        .delete-btn:hover {
-            background: #c0221f;
-        }
-
-        .empty-state {
+        .no-tasks {
             text-align: center;
-            padding: 60px 20px;
             color: #999;
-        }
-
-        .empty-state svg {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 20px;
-            opacity: 0.5;
+            padding: 40px;
+            font-size: 1.1em;
         }
 
         @media (max-width: 768px) {
             .main-content {
                 grid-template-columns: 1fr;
             }
-
+            
             .stats {
                 grid-template-columns: 1fr;
-            }
-
-            .task-filters {
-                flex-direction: column;
-            }
-
-            header h1 {
-                font-size: 1.8em;
             }
         }
     </style>
@@ -315,12 +289,13 @@
     <div class="container">
         <header>
             <h1>📚 Smart Study Planner</h1>
-            <p>Organize your study schedule and track your academic progress</p>
+            <p>Organize your study schedule and boost your productivity</p>
         </header>
 
         <div class="main-content">
-            <div class="form-section">
-                <h2>Add New Task</h2>
+            <!-- Left Column: Add Task Form -->
+            <div class="section">
+                <h2>➕ Add New Task</h2>
                 <form id="taskForm">
                     <div class="form-group">
                         <label for="taskTitle">Task Title</label>
@@ -328,8 +303,13 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="taskSubject">Subject</label>
+                        <input type="text" id="taskSubject" placeholder="e.g., Mathematics" required>
+                    </div>
+
+                    <div class="form-group">
                         <label for="taskDescription">Description</label>
-                        <textarea id="taskDescription" placeholder="Add details about your study task..."></textarea>
+                        <textarea id="taskDescription" placeholder="Add details about this task..."></textarea>
                     </div>
 
                     <div class="form-group">
@@ -346,181 +326,267 @@
                         </select>
                     </div>
 
+                    <div class="form-group">
+                        <label for="taskDuration">Estimated Duration (hours)</label>
+                        <input type="number" id="taskDuration" min="0.5" step="0.5" value="1" required>
+                    </div>
+
                     <button type="submit">Add Task</button>
                 </form>
             </div>
 
-            <div class="tasks-section">
-                <h2>My Study Tasks</h2>
-                
-                <div class="stats">
-                    <div class="stat-card">
-                        <h3 id="totalTasks">0</h3>
-                        <p>Total Tasks</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3 id="completedTasks">0</h3>
-                        <p>Completed</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3 id="pendingTasks">0</h3>
-                        <p>Pending</p>
+            <!-- Right Column: Statistics & Timeline -->
+            <div>
+                <div class="section">
+                    <h2>📊 Statistics</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedTasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pendingTasks">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="task-filters">
-                    <button class="filter-btn active" data-filter="all">All Tasks</button>
-                    <button class="filter-btn" data-filter="pending">Pending</button>
-                    <button class="filter-btn" data-filter="completed">Completed</button>
-                </div>
-
-                <div class="tasks-list" id="tasksList">
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        <h3>No tasks yet!</h3>
-                        <p>Add your first study task to get started.</p>
+                <div class="section">
+                    <h2>📅 Timeline</h2>
+                    <div id="timeline" class="timeline">
+                        <div class="no-tasks">No tasks scheduled yet</div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task List Section -->
+        <div style="padding: 30px;">
+            <div class="section">
+                <h2>📝 My Tasks</h2>
+                <div id="taskList">
+                    <div class="no-tasks">No tasks added yet. Start by adding your first task above!</div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // In-memory storage (data will reset when page refreshes)
+        // Task storage
         let tasks = [];
-        let currentFilter = 'all';
 
-        // Initialize app
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set min date to today
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('taskDeadline').setAttribute('min', today);
-
-            // Event listeners
-            document.getElementById('taskForm').addEventListener('submit', addTask);
-            
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    currentFilter = this.dataset.filter;
-                    renderTasks();
-                });
-            });
-
+        // Load tasks from localStorage on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTasks();
+            updateStats();
             renderTasks();
+            renderTimeline();
         });
 
-        function addTask(e) {
+        // Form submission
+        document.getElementById('taskForm').addEventListener('submit', (e) => {
             e.preventDefault();
+            addTask();
+        });
 
+        function addTask() {
             const task = {
                 id: Date.now(),
                 title: document.getElementById('taskTitle').value,
+                subject: document.getElementById('taskSubject').value,
                 description: document.getElementById('taskDescription').value,
                 deadline: document.getElementById('taskDeadline').value,
                 priority: document.getElementById('taskPriority').value,
+                duration: document.getElementById('taskDuration').value,
+                progress: 0,
                 completed: false,
                 createdAt: new Date().toISOString()
             };
 
             tasks.push(task);
-            document.getElementById('taskForm').reset();
+            saveTasks();
             renderTasks();
+            renderTimeline();
+            updateStats();
+            
+            // Reset form
+            document.getElementById('taskForm').reset();
+            
+            // Show success message
+            showNotification('Task added successfully!');
         }
 
-        function toggleComplete(id) {
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            
+            if (tasks.length === 0) {
+                taskList.innerHTML = '<div class="no-tasks">No tasks added yet. Start by adding your first task above!</div>';
+                return;
+            }
+
+            // Sort tasks by deadline
+            const sortedTasks = [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+            taskList.innerHTML = sortedTasks.map(task => `
+                <div class="task-item ${task.completed ? 'completed' : ''}">
+                    <div class="task-header">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-priority priority-${task.priority}">${task.priority.toUpperCase()}</div>
+                    </div>
+                    <div class="task-details">
+                        <strong>Subject:</strong> ${task.subject} | 
+                        <strong>Deadline:</strong> ${formatDate(task.deadline)} | 
+                        <strong>Duration:</strong> ${task.duration}h
+                    </div>
+                    ${task.description ? `<div class="task-details">${task.description}</div>` : ''}
+                    <div class="task-progress">
+                        <div class="task-progress-bar" style="width: ${task.progress}%"></div>
+                    </div>
+                    <div style="color: #667eea; font-size: 0.9em; margin-top: 5px;">
+                        Progress: ${task.progress}%
+                    </div>
+                    <div class="task-actions">
+                        ${!task.completed ? `
+                            <button class="btn-small" onclick="updateProgress(${task.id})">Update Progress</button>
+                            <button class="btn-small btn-complete" onclick="completeTask(${task.id})">Mark Complete</button>
+                        ` : '<span style="color: #6bcf7f; font-weight: 600;">✓ Completed</span>'}
+                        <button class="btn-small btn-delete" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTimeline() {
+            const timeline = document.getElementById('timeline');
+            
+            if (tasks.length === 0) {
+                timeline.innerHTML = '<div class="no-tasks">No tasks scheduled yet</div>';
+                return;
+            }
+
+            const sortedTasks = [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+            timeline.innerHTML = sortedTasks.map(task => `
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">${formatDate(task.deadline)}</div>
+                        <div style="font-weight: 600; color: #333;">${task.title}</div>
+                        <div style="color: #666; font-size: 0.9em;">${task.subject}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateProgress(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            const newProgress = prompt(`Update progress for "${task.title}" (0-100):`, task.progress);
+            if (newProgress !== null) {
+                const progress = Math.min(100, Math.max(0, parseInt(newProgress) || 0));
+                task.progress = progress;
+                
+                if (progress === 100) {
+                    task.completed = true;
+                }
+                
+                saveTasks();
+                renderTasks();
+                updateStats();
+                showNotification('Progress updated!');
+            }
+        }
+
+        function completeTask(id) {
             const task = tasks.find(t => t.id === id);
             if (task) {
-                task.completed = !task.completed;
+                task.completed = true;
+                task.progress = 100;
+                saveTasks();
                 renderTasks();
+                updateStats();
+                showNotification('Task completed! 🎉');
             }
         }
 
         function deleteTask(id) {
             if (confirm('Are you sure you want to delete this task?')) {
                 tasks = tasks.filter(t => t.id !== id);
+                saveTasks();
                 renderTasks();
+                renderTimeline();
+                updateStats();
+                showNotification('Task deleted');
             }
         }
 
-        function renderTasks() {
-            const tasksList = document.getElementById('tasksList');
-            
-            // Filter tasks
-            let filteredTasks = tasks;
-            if (currentFilter === 'pending') {
-                filteredTasks = tasks.filter(t => !t.completed);
-            } else if (currentFilter === 'completed') {
-                filteredTasks = tasks.filter(t => t.completed);
-            }
+        function updateStats() {
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.completed).length;
+            const pending = total - completed;
 
-            // Sort by deadline
-            filteredTasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-
-            // Update stats
-            document.getElementById('totalTasks').textContent = tasks.length;
-            document.getElementById('completedTasks').textContent = tasks.filter(t => t.completed).length;
-            document.getElementById('pendingTasks').textContent = tasks.filter(t => !t.completed).length;
-
-            // Render tasks
-            if (filteredTasks.length === 0) {
-                tasksList.innerHTML = `
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        <h3>No ${currentFilter} tasks!</h3>
-                        <p>${currentFilter === 'all' ? 'Add your first study task to get started.' : 'Try a different filter.'}</p>
-                    </div>
-                `;
-                return;
-            }
-
-            tasksList.innerHTML = filteredTasks.map(task => {
-                const deadlineDate = new Date(task.deadline);
-                const formattedDate = deadlineDate.toLocaleDateString('en-US', { 
-                    month: 'short', 
-                    day: 'numeric', 
-                    year: 'numeric' 
-                });
-
-                const daysUntil = Math.ceil((deadlineDate - new Date()) / (1000 * 60 * 60 * 24));
-                let dateText = formattedDate;
-                if (daysUntil < 0) {
-                    dateText += ' (Overdue)';
-                } else if (daysUntil === 0) {
-                    dateText += ' (Today)';
-                } else if (daysUntil === 1) {
-                    dateText += ' (Tomorrow)';
-                } else if (daysUntil <= 7) {
-                    dateText += ` (${daysUntil} days)`;
-                }
-
-                return `
-                    <div class="task-card ${task.completed ? 'completed' : ''}">
-                        <div class="task-header">
-                            <div class="task-title">${task.title}</div>
-                            <span class="priority-badge priority-${task.priority}">${task.priority.toUpperCase()}</span>
-                        </div>
-                        ${task.description ? `<div class="task-description">${task.description}</div>` : ''}
-                        <div class="task-footer">
-                            <div class="task-date">📅 ${dateText}</div>
-                            <div class="task-actions">
-                                <button class="action-btn complete-btn" onclick="toggleComplete(${task.id})">
-                                    ${task.completed ? '↩️ Undo' : '✓ Complete'}
-                                </button>
-                                <button class="action-btn delete-btn" onclick="deleteTask(${task.id})">
-                                    🗑️ Delete
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('pendingTasks').textContent = pending;
         }
+
+        function saveTasks() {
+            localStorage.setItem('studyPlannerTasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem('studyPlannerTasks');
+            if (saved) {
+                tasks = JSON.parse(saved);
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #667eea;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
